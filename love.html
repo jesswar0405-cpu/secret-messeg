@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesan Rahasia Cinta</title>
+<style>
+body {
+    background: linear-gradient(135deg, #ff4e8c, #ff99cc);
+    font-family: "Segoe UI", sans-serif;
+    text-align: center;
+    color: white;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 400px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    background: #ff2f6d;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff4b85;
+}
+
+.heart {
+    color: red;
+    font-size: 14px;
+    white-space: pre;
+    margin-top: 20px;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔒 Program Rahasia Cinta</h2>
+    <p>Masukkan password untuk membuka pesan hati</p>
+    <input type="password" id="pass" placeholder="Masukkan password">
+    <br>
+    <button onclick="buka()">Buka</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+const kunci = "190606";
+
+function buka() {
+    let pass = document.getElementById("pass").value;
+    let out = document.getElementById("output");
+
+    if (pass === kunci) {
+        out.innerHTML = `
+        <div class="heart">
+   ***     ***   
+ ******   ****** 
+******** ********
+*****************
+ ****************
+  **************
+   ************
+    **********
+     ********
+      ******
+       ****
+        **
+        </div>
+
+        <div class="message">
+        💖 <b>PESAN RAHASIA</b> 💖<br>
+        Aku mungkin tidak pandai berkata-kata,<br>
+        tapi setiap detik aku memikirkanmu.<br>
+        Kamu adalah alasan senyumku hari ini<br>
+        dan juga hari-hari selanjutnya ❤️
+        </div>
+        `;
+    } else {
+        out.innerHTML = "<p style='color:yellow;'>❌ Password salah! Pesan tidak bisa dibuka.</p>";
+    }
+}
+</script>
+
+</body>
+</html>
